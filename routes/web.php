@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\MemberController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::redirect('/', '/members');
+
+// get to use all functions of the controller
+Route::resource('members', MemberController::class);
